@@ -1,0 +1,1279 @@
+/* ============================================
+   Academia Punto Singular - Global Styles
+   Modern Design System 2026
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Colors */
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
+  --primary-glow: rgba(99, 102, 241, 0.25);
+  
+  --secondary: #64748b;
+  --success: #10b981;
+  --success-light: rgba(16, 185, 129, 0.1);
+  --warning: #f59e0b;
+  --warning-light: rgba(245, 158, 11, 0.1);
+  --danger: #ef4444;
+  --danger-light: rgba(239, 68, 68, 0.1);
+  --info: #06b6d4;
+  --info-light: rgba(6, 182, 212, 0.1);
+  
+  /* Backgrounds */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #f1f5f9;
+  
+  /* Text */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  
+  /* Borders */
+  --border-color: #e2e8f0;
+  --border-radius: 12px;
+  --border-radius-sm: 8px;
+  --border-radius-lg: 16px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  
+  /* Typography */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   Page Titles
+   ============================================ */
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+/* ============================================
+   Cards
+   ============================================ */
+.card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+  background: var(--bg-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--border-color);
+  padding: 1.25rem 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-radius: 0;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Card with table - remove extra padding */
+.card-body:has(.table) {
+  padding: 0;
+}
+
+.card-body > .table-responsive {
+  border-radius: 0;
+}
+
+.card-body > .table,
+.card-body > .table-responsive > .table {
+  margin-bottom: 0;
+  border-radius: 0;
+}
+
+/* ============================================
+   Tables
+   ============================================ */
+.table {
+  margin-bottom: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.table thead th {
+  background: var(--bg-primary);
+  border-bottom: 2px solid var(--border-color);
+  border-top: none;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 1rem 1rem;
+  white-space: nowrap;
+}
+
+.table thead th:first-child {
+  border-top-left-radius: 0;
+}
+
+.table thead th:last-child {
+  border-top-right-radius: 0;
+}
+
+.table tbody td {
+  padding: 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background-color: var(--bg-hover);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Fix table wrapper borders */
+.table-responsive {
+  border-radius: 0;
+}
+
+.card .table {
+  border-radius: 0;
+}
+
+.card .table thead th:first-child,
+.card .table thead th:last-child,
+.card .table tbody td:first-child,
+.card .table tbody td:last-child {
+  border-radius: 0;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn {
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border: none;
+  box-shadow: 0 2px 8px var(--primary-glow);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #4338ca 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.btn-secondary {
+  background: var(--bg-hover);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+  border: none;
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.btn-warning {
+  background: var(--warning-light);
+  border: 1px solid var(--warning);
+  color: #b45309;
+}
+
+.btn-warning:hover {
+  background: var(--warning);
+  color: white;
+}
+
+.btn-danger {
+  background: var(--danger-light);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* ============================================
+   Forms
+   ============================================ */
+.form-control {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  transition: all 0.2s ease;
+  background: var(--bg-secondary);
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.form-label, label {
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 0.375rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-select, select.form-control {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  background-color: var(--bg-secondary);
+  cursor: pointer;
+}
+
+.form-select:focus, select.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* ============================================
+   Modals
+   ============================================ */
+.modal-content {
+  border: none;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-xl);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border-color);
+  padding: 1.25rem 1.5rem;
+}
+
+.modal-title {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--border-color);
+  padding: 1rem 1.5rem;
+  gap: 0.5rem;
+}
+
+.btn-close:focus {
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* ============================================
+   Stats Cards (Dashboard)
+   ============================================ */
+.stats-card {
+  border: none;
+  border-radius: var(--border-radius-lg);
+  background: linear-gradient(135deg, var(--bg-card) 0%, #f8fafc 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stats-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--card-accent-color, var(--primary));
+}
+
+.stats-card::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--card-accent-color, var(--primary));
+  opacity: 0.1;
+}
+
+.stats-card .card-body {
+  padding: 1.5rem;
+}
+
+.stats-card h6 {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+}
+
+.stats-card h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0;
+}
+
+.stats-card .stats-icon {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1 !important;
+}
+
+.stats-card .stats-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.stats-card.primary::before { background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%); }
+.stats-card.primary::after { background: var(--primary); }
+.stats-card.primary .stats-icon { background: var(--primary-glow); color: var(--primary); }
+
+.stats-card.success::before { background: linear-gradient(180deg, var(--success) 0%, #059669 100%); }
+.stats-card.success::after { background: var(--success); }
+.stats-card.success .stats-icon { background: var(--success-light); color: var(--success); }
+
+.stats-card.warning::before { background: linear-gradient(180deg, var(--warning) 0%, #d97706 100%); }
+.stats-card.warning::after { background: var(--warning); }
+.stats-card.warning .stats-icon { background: var(--warning-light); color: var(--warning); }
+
+.stats-card.info::before { background: linear-gradient(180deg, var(--info) 0%, #0891b2 100%); }
+.stats-card.info::after { background: var(--info); }
+.stats-card.info .stats-icon { background: var(--info-light); color: var(--info); }
+
+.stats-card.danger::before { background: linear-gradient(180deg, var(--danger) 0%, #dc2626 100%); }
+.stats-card.danger::after { background: var(--danger); }
+.stats-card.danger .stats-icon { background: var(--danger-light); color: var(--danger); }
+
+/* ============================================
+   Profile Card
+   ============================================ */
+.profile-card {
+  border: none;
+  border-radius: var(--border-radius-lg);
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.profile-card .card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+/* ============================================
+   Welcome Card
+   ============================================ */
+.welcome-card {
+  border: none;
+  border-radius: var(--border-radius-lg);
+  background: linear-gradient(135deg, var(--bg-card) 0%, #f1f5f9 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-card::after {
+  content: '';
+  position: absolute;
+  right: -50px;
+  bottom: -50px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--primary-glow);
+  opacity: 0.5;
+}
+
+.welcome-card .card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-sm);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.feature-item:hover {
+  background: var(--primary-glow);
+  color: var(--primary);
+}
+
+.feature-item svg {
+  color: var(--success);
+}
+
+/* ============================================
+   Alerts
+   ============================================ */
+.alert {
+  border-radius: var(--border-radius-sm);
+  border: none;
+  padding: 1rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.alert-danger {
+  background: var(--danger-light);
+  color: #b91c1c;
+}
+
+.alert-success {
+  background: var(--success-light);
+  color: #047857;
+}
+
+.alert-warning {
+  background: var(--warning-light);
+  color: #b45309;
+}
+
+.alert-info {
+  background: var(--info-light);
+  color: #0e7490;
+}
+
+/* ============================================
+   Spinner
+   ============================================ */
+.spinner-border {
+  color: var(--primary);
+}
+
+/* ============================================
+   Badges
+   ============================================ */
+.badge {
+  font-weight: 500;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+}
+
+.badge.bg-primary {
+  background: var(--primary-glow) !important;
+  color: var(--primary);
+}
+
+.badge.bg-success {
+  background: var(--success-light) !important;
+  color: #047857;
+}
+
+.badge.bg-warning {
+  background: var(--warning-light) !important;
+  color: #b45309;
+}
+
+.badge.bg-danger {
+  background: var(--danger-light) !important;
+  color: #b91c1c;
+}
+
+/* ============================================
+   Login Page
+   ============================================ */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+  animation: pulse 15s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-lg);
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 1;
+}
+
+.login-card .card-body {
+  padding: 2.5rem;
+}
+
+.login-card h2 {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.login-card p {
+  color: var(--text-muted);
+}
+
+.login-card .form-control {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #fff;
+}
+
+.login-card .form-control:focus {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: var(--primary);
+}
+
+.login-card .form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.login-card .form-label, .login-card label {
+  color: var(--text-muted);
+}
+
+.login-card .btn-primary {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+}
+
+.login-card a {
+  color: var(--primary-light);
+  text-decoration: none;
+}
+
+.login-card a:hover {
+  color: var(--primary);
+}
+
+/* ============================================
+   Empty State
+   ============================================ */
+.empty-state {
+  padding: 3rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-state-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.text-muted { color: var(--text-muted) !important; }
+.text-primary { color: var(--primary) !important; }
+.text-success { color: var(--success) !important; }
+.text-warning { color: var(--warning) !important; }
+.text-danger { color: var(--danger) !important; }
+
+.bg-light { background-color: var(--bg-primary) !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* ============================================
+   SweetAlert2 Custom Theme
+   ============================================ */
+.swal2-popup {
+  border-radius: var(--border-radius-lg) !important;
+  font-family: inherit !important;
+}
+
+.swal2-title {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.swal2-html-container {
+  color: var(--text-secondary) !important;
+}
+
+.swal2-confirm {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+  border-radius: var(--border-radius-sm) !important;
+  font-weight: 500 !important;
+}
+
+.swal2-cancel {
+  background: var(--bg-hover) !important;
+  color: var(--text-secondary) !important;
+  border-radius: var(--border-radius-sm) !important;
+  font-weight: 500 !important;
+}
+
+/* ============================================
+   Dark Mode Support
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Backgrounds - Dark */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #1e293b;
+    --bg-hover: #334155;
+    
+    /* Text - Dark */
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    
+    /* Borders - Dark */
+    --border-color: #334155;
+    
+    /* Shadows - Dark */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+    
+    /* Status colors - adjusted for dark mode */
+    --success-light: rgba(16, 185, 129, 0.2);
+    --warning-light: rgba(245, 158, 11, 0.2);
+    --danger-light: rgba(239, 68, 68, 0.2);
+    --info-light: rgba(6, 182, 212, 0.2);
+  }
+  
+  html, body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+  
+  /* Cards in dark mode */
+  .card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+  }
+  
+  .card-header {
+    border-bottom-color: var(--border-color);
+    color: var(--text-primary);
+  }
+  
+  /* Tables in dark mode */
+  .table {
+    color: var(--text-primary) !important;
+    --bs-table-bg: var(--bg-card) !important;
+    --bs-table-color: var(--text-primary) !important;
+    --bs-table-border-color: var(--border-color) !important;
+    --bs-table-striped-bg: var(--bg-hover) !important;
+    --bs-table-striped-color: var(--text-primary) !important;
+    --bs-table-hover-bg: var(--bg-hover) !important;
+    --bs-table-hover-color: var(--text-primary) !important;
+    background-color: var(--bg-card) !important;
+  }
+  
+  .table thead {
+    background-color: var(--bg-primary) !important;
+  }
+  
+  .table thead th {
+    background: var(--bg-primary) !important;
+    background-color: var(--bg-primary) !important;
+    border-bottom-color: var(--border-color) !important;
+    border-top: none !important;
+    color: var(--text-secondary) !important;
+  }
+  
+  .table tbody {
+    background-color: var(--bg-card) !important;
+  }
+  
+  .table tbody tr {
+    background-color: var(--bg-card) !important;
+  }
+  
+  .table tbody td {
+    border-bottom-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+    background-color: transparent !important;
+  }
+  
+  .table tbody tr:hover {
+    background-color: var(--bg-hover) !important;
+  }
+  
+  .table-responsive {
+    background-color: var(--bg-card);
+  }
+  
+  /* Form controls in dark mode */
+  .form-control,
+  .form-select {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+  }
+  
+  .form-control:focus,
+  .form-select:focus {
+    background-color: var(--bg-secondary);
+    border-color: var(--primary);
+    color: var(--text-primary);
+  }
+  
+  .form-control::placeholder {
+    color: var(--text-muted);
+  }
+  
+  .form-label {
+    color: var(--text-secondary);
+  }
+  
+  /* Input groups */
+  .input-group-text {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+  }
+  
+  /* Buttons in dark mode */
+  .btn-secondary {
+    background: var(--bg-hover);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--border-color);
+    color: var(--text-primary);
+  }
+  
+  .btn-outline-secondary {
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+  }
+  
+  .btn-outline-secondary:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  
+  /* Stats cards in dark mode */
+  .stats-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+  }
+  
+  .stats-card .stats-label {
+    color: var(--text-secondary);
+  }
+  
+  .stats-card .stats-value {
+    color: var(--text-primary);
+  }
+  
+  /* Welcome card in dark mode */
+  .welcome-card {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+    border-color: var(--border-color);
+  }
+  
+  .welcome-card h4 {
+    color: var(--text-primary);
+  }
+  
+  .welcome-card p {
+    color: var(--text-secondary);
+  }
+  
+  /* Profile card in dark mode */
+  .profile-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-color: var(--border-color);
+  }
+  
+  .profile-card h5 {
+    color: var(--text-secondary);
+  }
+  
+  .profile-card h6 {
+    color: var(--text-primary);
+  }
+  
+  .profile-card small {
+    color: var(--text-muted);
+  }
+  
+  /* Feature items in dark mode */
+  .feature-item {
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+  }
+  
+  /* Badges in dark mode */
+  .badge {
+    border: none;
+  }
+  
+  /* Modal in dark mode */
+  .modal-content {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+  }
+  
+  .modal-header {
+    border-bottom-color: var(--border-color);
+  }
+  
+  .modal-header .modal-title {
+    color: var(--text-primary);
+  }
+  
+  .modal-header .btn-close {
+    filter: invert(1);
+  }
+  
+  .modal-footer {
+    border-top-color: var(--border-color);
+  }
+  
+  /* Alert boxes in dark mode */
+  .alert {
+    border: 1px solid;
+  }
+  
+  .alert-info {
+    background-color: var(--info-light);
+    border-color: var(--info);
+    color: #67e8f9;
+  }
+  
+  .alert-warning {
+    background-color: var(--warning-light);
+    border-color: var(--warning);
+    color: #fcd34d;
+  }
+  
+  .alert-danger {
+    background-color: var(--danger-light);
+    border-color: var(--danger);
+    color: #fca5a5;
+  }
+  
+  .alert-success {
+    background-color: var(--success-light);
+    border-color: var(--success);
+    color: #6ee7b7;
+  }
+  
+  /* Empty states in dark mode */
+  .empty-state {
+    color: var(--text-muted);
+  }
+  
+  .empty-state h5 {
+    color: var(--text-secondary);
+  }
+  
+  /* Page title in dark mode */
+  .page-title {
+    color: var(--text-primary);
+  }
+  
+  /* SweetAlert2 Dark Mode */
+  .swal2-popup {
+    background-color: var(--bg-card) !important;
+  }
+  
+  .swal2-title {
+    color: var(--text-primary) !important;
+  }
+  
+  .swal2-html-container {
+    color: var(--text-secondary) !important;
+  }
+  
+  .swal2-cancel {
+    background: var(--bg-hover) !important;
+    color: var(--text-secondary) !important;
+  }
+  
+  /* Pagination in dark mode */
+  .pagination .page-link {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+  }
+  
+  .pagination .page-link:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  
+  .pagination .page-item.active .page-link {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+  
+  /* Dropdown in dark mode */
+  .dropdown-menu {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+  }
+  
+  .dropdown-item {
+    color: var(--text-primary);
+  }
+  
+  .dropdown-item:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  
+  /* Scrollbar in dark mode */
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
+  }
+  
+  /* Additional Bootstrap overrides for dark mode */
+  .bg-white {
+    background-color: var(--bg-card) !important;
+  }
+  
+  .bg-light {
+    background-color: var(--bg-secondary) !important;
+  }
+  
+  .text-dark {
+    color: var(--text-primary) !important;
+  }
+  
+  .text-muted {
+    color: var(--text-muted) !important;
+  }
+  
+  .border {
+    border-color: var(--border-color) !important;
+  }
+  
+  .border-bottom {
+    border-bottom-color: var(--border-color) !important;
+  }
+  
+  /* Card body and content */
+  .card-body {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+  }
+  
+  .card-title {
+    color: var(--text-primary) !important;
+  }
+  
+  .card-text {
+    color: var(--text-secondary) !important;
+  }
+  
+  /* List groups */
+  .list-group-item {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+  }
+  
+  .list-group-item:hover {
+    background-color: var(--bg-hover);
+  }
+  
+  /* Nav tabs */
+  .nav-tabs {
+    border-bottom-color: var(--border-color);
+  }
+  
+  .nav-tabs .nav-link {
+    color: var(--text-secondary);
+  }
+  
+  .nav-tabs .nav-link:hover {
+    border-color: var(--border-color);
+  }
+  
+  .nav-tabs .nav-link.active {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+  }
+  
+  /* Accordion */
+  .accordion-item {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+  }
+  
+  .accordion-button {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+  }
+  
+  .accordion-button:not(.collapsed) {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+  
+  .accordion-body {
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+  }
+  
+  /* Offcanvas */
+  .offcanvas {
+    background-color: var(--bg-card);
+  }
+  
+  .offcanvas-header {
+    border-bottom-color: var(--border-color);
+  }
+  
+  .offcanvas-title {
+    color: var(--text-primary);
+  }
+  
+  /* Breadcrumb */
+  .breadcrumb {
+    background-color: transparent;
+  }
+  
+  .breadcrumb-item a {
+    color: var(--primary-light);
+  }
+  
+  .breadcrumb-item.active {
+    color: var(--text-muted);
+  }
+  
+  /* Tooltip */
+  .tooltip-inner {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+  
+  /* Popover */
+  .popover {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+  }
+  
+  .popover-header {
+    background-color: var(--bg-secondary);
+    border-bottom-color: var(--border-color);
+    color: var(--text-primary);
+  }
+  
+  .popover-body {
+    color: var(--text-secondary);
+  }
+  
+  /* Progress bar */
+  .progress {
+    background-color: var(--bg-hover);
+  }
+  
+  /* Spinners inherit color automatically */
+  
+  /* Toast */
+  .toast {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+  }
+  
+  .toast-header {
+    background-color: var(--bg-secondary);
+    border-bottom-color: var(--border-color);
+    color: var(--text-primary);
+  }
+  
+  .toast-body {
+    color: var(--text-secondary);
+  }
+  
+  /* Close button */
+  .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+  }
+  
+  /* Hr divider */
+  hr {
+    border-color: var(--border-color);
+    opacity: 0.5;
+  }
+  
+  /* Links */
+  a:not(.btn):not(.nav-link):not(.dropdown-item) {
+    color: var(--primary-light);
+  }
+  
+  a:not(.btn):not(.nav-link):not(.dropdown-item):hover {
+    color: var(--primary);
+  }
+}
